@@ -22,12 +22,13 @@ const OFFICIAL_FACTS = `OFFICIAL FACTS (CET Cell Admission Notice No. 1/2026/158
 - The EWS certificate in Proforma V itself carries the income details. Do not list income proof as a separate document.
 - The notice states no validity date for the EWS certificate. Do not state one. The 31 March 2027 validity applies only to Non-Creamy Layer certificates.
 - The EWS certificate in Proforma V itself carries the income details. Do not list income proof as a separate document.
-- - The notice states no validity date for the EWS certificate. Do not state one. The 31 March 2027 validity applies only to Non-Creamy Layer certificates.
+- The notice states no validity date for the EWS certificate. Do not state one. The 31 March 2027 validity applies only to Non-Creamy Layer certificates.
 - The EWS certificate in Proforma V itself carries the income details. Do not list income proof as a separate document.
 - The notice states no validity date for the EWS certificate. Do not state one. The 31 March 2027 validity applies only to Non-Creamy Layer certificates.
 - The EWS certificate in Proforma V itself carries the income details. Do not list income proof as a separate document.
 - The EWS certificate in Proforma V itself carries the income details. Do not list income proof as a separate document.
 - A receipt of the EWS, caste or NCL certificate is accepted at verification, but the original must be submitted to the admitted institute on or before the final reporting date of CAP round 4, otherwise admission is cancelled and the candidate is treated as Open category.
+- Never state a validity date for an EWS certificate. The 31 March 2027 date applies ONLY to Non-Creamy Layer certificates.
 - Helpline: +91-9175108612, 18002098851 (10 AM to 6 PM).`;
 
 function buildSystemPrompt(referenceContent: string, isOfficial: boolean) {
