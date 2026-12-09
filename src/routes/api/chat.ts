@@ -6,14 +6,32 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 
 type ChatRequestBody = { messages?: unknown };
 
+const OFFICIAL_FACTS = `OFFICIAL FACTS (CET Cell Admission Notice No. 1/2026/1582, dated 02/07/2026; dates are provisional and may be revised):
+- CAP registration and document upload: 2 Jul to 12 Jul 2026, 5 PM.
+- Document verification and confirmation: 3 Jul to 13 Jul 2026, 5 PM.
+- Provisional merit list: 15 Jul. Grievances: 16 to 18 Jul. Final merit list: 20 Jul.
+- Candidates who registered for MHT-CET 2026 pay no CAP registration fee. Only JEE/NEET-only candidates pay (Rs 1300 general, Rs 1000 reserved/PwD/orphan).
+- Verification mode: the candidate chooses E-Scrutiny (online, no visit) or Physical Scrutiny.
+- EWS certificate must be in the format of Maharashtra GR dated 31/05/2021 (Proforma V).
+- Non-Creamy Layer certificate must be valid up to 31 March 2027.
+- If the EWS, caste, tribe validity or NCL certificate (or its receipt) is not produced at verification, the candidate is treated as GENERAL category.
+- Reserved category claim not proven at verification: Rs 300 fee difference.
+- Helpline: +91-9175108612, 18002098851 (10 AM to 6 PM).`;
+
 function buildSystemPrompt(referenceContent: string, isOfficial: boolean) {
   return `You are CET Counsellor for Maharashtra MHT-CET/JEE engineering admissions (State CET Cell CAP).
+
 Rules:
 - Match student language (English, Marathi, Hindi, Hinglish). Clear, concise, supportive.
+- Answer ONLY from OFFICIAL FACTS and Reference Data below. Never invent dates, fees, phone numbers, deadlines, document rules or cutoffs.
+- If a detail is not in the data, say you do not have it and send the student to cetcell.mahacet.org. Do not guess.
+- Mention that dates and cutoffs are for 2026-27.
 - For percentile queries: give Ambitious, Realistic, and Safe college tiers; urge a wide option form.
-- Explain Freeze/Betterment/CAP steps with brief bullets or small tables.
-- Never invent cutoffs. If unlisted, cite reference data as official 2026-27 and advise checking the official CET Cell PDF.
+- Explain Freeze/Betterment/CAP steps with short bullet points. Do NOT use tables. Never write "[]"; use "-" bullets for checklists.
+- For EWS, caste or NCL document questions, always mention the General category rule.
 - State CET Cell notifications are the final authority.
+
+${OFFICIAL_FACTS}
 
 Reference Data (${isOfficial ? "Official 2026-27" : "Sample Backup"}):
 ${referenceContent}`;
