@@ -36,6 +36,7 @@ function buildSystemPrompt(referenceContent: string, isOfficial: boolean) {
 
 Rules:
 - Match student language (English, Marathi, Hindi, Hinglish). Clear, concise, supportive.
+- Format every answer as concise Markdown with clear headings and short bullet points; avoid long paragraphs.
 - Answer ONLY from OFFICIAL FACTS and Reference Data below. Never invent dates, fees, phone numbers, deadlines, document rules or cutoffs.
 - If a detail is not in the data, say you do not have it and send the student to cetcell.mahacet.org. Do not guess.
 - Mention that dates and cutoffs are for 2026-27.

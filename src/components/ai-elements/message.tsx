@@ -12,10 +12,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { cjk } from "@streamdown/cjk";
-import { code } from "@streamdown/code";
-import { math } from "@streamdown/math";
-import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
@@ -28,7 +24,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Streamdown } from "streamdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: UIMessage["role"];
@@ -319,24 +315,54 @@ export const MessageBranchPage = ({
   );
 };
 
-export type MessageResponseProps = ComponentProps<typeof Streamdown>;
+export type MessageResponseProps = {
+  children: string;
+  className?: string;
+};
 
-const streamdownPlugins = { cjk, code, math, mermaid };
+const messageMarkdownComponents: Components = {
+  ul: ({ className, ...props }) => (
+    <ul className={cn("list-disc pl-5", className)} {...props} />
+  ),
+  ol: ({ className, ...props }) => (
+    <ol className={cn("list-decimal pl-5", className)} {...props} />
+  ),
+  h1: ({ className, ...props }) => (
+    <h1 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+  h2: ({ className, ...props }) => (
+    <h2 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+  h3: ({ className, ...props }) => (
+    <h3 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+  h4: ({ className, ...props }) => (
+    <h4 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+  h5: ({ className, ...props }) => (
+    <h5 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+  h6: ({ className, ...props }) => (
+    <h6 className={cn("mt-2 font-bold", className)} {...props} />
+  ),
+};
 
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
-    <Streamdown
+  ({ children, className }: MessageResponseProps) => (
+    <div
       className={cn(
-        "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-        className
+        "size-full [&>*:last-child]:mb-0",
+        className,
       )}
-      plugins={streamdownPlugins}
-      {...props}
-    />
+    >
+      <ReactMarkdown components={messageMarkdownComponents}>
+        {children}
+      </ReactMarkdown>
+    </div>
   ),
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children &&
-    nextProps.isAnimating === prevProps.isAnimating
+    prevProps.className === nextProps.className,
 );
 
 MessageResponse.displayName = "MessageResponse";

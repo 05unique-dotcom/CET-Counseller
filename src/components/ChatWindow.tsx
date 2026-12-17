@@ -119,7 +119,13 @@ export function ChatWindow({
                   <MessageContent>
                     {message.parts.map((part, i) =>
                       part.type === "text" ? (
-                        <MessageResponse key={i}>{part.text}</MessageResponse>
+                        message.role === "assistant" ? (
+                          <MessageResponse key={i}>{part.text}</MessageResponse>
+                        ) : (
+                          <span key={i} className="whitespace-pre-wrap">
+                            {part.text}
+                          </span>
+                        )
                       ) : null,
                     )}
                   </MessageContent>
